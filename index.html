@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Darshan &amp; Guest House | Lilora, Vadodara</title>
+<meta name="description" content="Hotel Darshan & Guest House — comfortable stays near ITM University, Waghodiya, Vadodara. Close to Gujarat's finest tourist attractions.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     HOTEL DARSHAN & GUEST HOUSE — one-page site
+     THEME TOKENS
+     Wood dark   : #2E2117
+     Wood mid    : #5B3A26
+     Khaki       : #B9A576
+     Khaki light : #E8DEC4
+     Gold        : #C79A3A
+     Gold bright : #E8BE5C
+     Ivory bg    : #F6F1E4
+     Ink         : #241A12
+     ============================================================ */
+
+  :root{
+    --wood-dark:#2E2117;
+    --wood-mid:#5B3A26;
+    --wood-warm:#7A4E30;
+    --khaki:#B9A576;
+    --khaki-light:#E8DEC4;
+    --gold:#C79A3A;
+    --gold-bright:#E8BE5C;
+    --ivory:#F6F1E4;
+    --ivory-2:#EFE6CF;
+    --ink:#241A12;
+    --ink-soft:#4A3A2A;
+    --shadow: 0 18px 40px -20px rgba(20,12,4,0.55);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Playfair Display', serif;
+    color:var(--wood-dark);
+    font-weight:600;
+    letter-spacing:.01em;
+  }
+  .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.25rem;
+    color:var(--gold);
+    letter-spacing:.08em;
+    display:inline-block;
+    margin-bottom:.5rem;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  ul{list-style:none;}
+
+  .container{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* subtle woodgrain texture used behind dark sections */
+  .grain{
+    background-image:
+      repeating-linear-gradient(100deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 7px),
+      linear-gradient(160deg, var(--wood-dark), #241a12 65%, var(--wood-dark));
+  }
+
+  /* divider ornament — signature element, used between every major section */
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.85rem;
+    margin: .25rem 0 2.5rem;
+  }
+  .divider .line{ width:64px; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .divider .diamond{
+    width:9px;height:9px;
+    background:var(--gold);
+    transform:rotate(45deg);
+    box-shadow:0 0 0 3px rgba(199,154,58,0.15);
+  }
+  .divider.on-dark .line{ background:linear-gradient(90deg, transparent, var(--gold-bright), transparent); }
+  .divider.on-dark .diamond{ background:var(--gold-bright); }
+
+  /* ---------------- HEADER ---------------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    padding:1.1rem 0;
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  header.scrolled{
+    background:rgba(46,33,23,0.96);
+    box-shadow:0 8px 24px -12px rgba(0,0,0,0.5);
+    padding:.7rem 0;
+    backdrop-filter:blur(6px);
+  }
+  header .bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex;
+    flex-direction:column;
+    line-height:1.1;
+  }
+  .brand .name{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:1.35rem;
+    color:var(--gold-bright);
+    letter-spacing:.03em;
+  }
+  .brand .sub{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:.8rem;
+    color:var(--khaki-light);
+    letter-spacing:.12em;
+    text-transform:uppercase;
+  }
+  nav ul{ display:flex; gap:2.2rem; }
+  nav a{
+    color:var(--khaki-light);
+    font-size:.92rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    position:relative;
+    padding-bottom:4px;
+    transition:color .25s ease;
+  }
+  nav a::after{
+    content:'';
+    position:absolute; left:0; bottom:0;
+    width:0; height:1px;
+    background:var(--gold-bright);
+    transition:width .3s ease;
+  }
+  nav a:hover{ color:var(--gold-bright); }
+  nav a:hover::after{ width:100%; }
+
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:6px;
+  }
+  .nav-toggle span{ width:24px; height:2px; background:var(--gold-bright); display:block; }
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:var(--ivory-2);
+    isolation:isolate;
+  }
+  .hero .bg{
+    position:absolute; inset:0;
+    background-size:cover;
+    background-position:center;
+    z-index:-2;
+  }
+  .hero .bg::after{
+    content:'';
+  }
+  .hero .veil{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(20,14,8,0.55) 0%, rgba(20,14,8,0.35) 40%, rgba(24,17,10,0.82) 100%);
+    z-index:-1;
+  }
+  .hero-inner{
+    max-width:760px;
+    padding:0 1.5rem;
+  }
+  .hero .eyebrow{ color:var(--gold-bright); }
+  .hero h1{
+    color:#fff;
+    font-size:clamp(2.4rem, 6vw, 4.2rem);
+    line-height:1.08;
+    text-shadow:0 6px 30px rgba(0,0,0,.35);
+  }
+  .hero p.tag{
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(1.05rem, 2vw, 1.35rem);
+    color:var(--khaki-light);
+    margin:1.1rem auto 2rem;
+    max-width:540px;
+  }
+  .hero-frame{
+    border:1px solid rgba(232,190,92,0.45);
+    padding:clamp(2rem,6vw,3.5rem) clamp(1.5rem,5vw,3rem);
+    position:relative;
+  }
+  .hero-frame::before, .hero-frame::after{
+    content:'';
+    position:absolute;
+    width:22px; height:22px;
+    border:1px solid var(--gold-bright);
+  }
+  .hero-frame::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
+  .hero-frame::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
+
+  .btn{
+    display:inline-block;
+    background:var(--gold);
+    color:var(--wood-dark);
+    font-family:'Jost', sans-serif;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    font-size:.85rem;
+    padding:.95rem 2.2rem;
+    border:1px solid var(--gold);
+    transition:background .3s ease, color .3s ease, transform .2s ease;
+  }
+  .btn:hover{ background:transparent; color:var(--gold-bright); transform:translateY(-2px); }
+  .btn.ghost{
+    background:transparent;
+    color:var(--ivory);
+    border:1px solid rgba(232,222,196,0.6);
+  }
+  .btn.ghost:hover{ border-color:var(--gold-bright); color:var(--gold-bright); background:rgba(199,154,58,0.08); }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:2rem; left:50%;
+    transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center;
+    gap:.5rem;
+    color:var(--khaki-light);
+    font-size:.7rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    opacity:.8;
+  }
+  .scroll-cue .stick{
+    width:1px; height:34px;
+    background:linear-gradient(180deg, var(--gold-bright), transparent);
+  }
+
+  /* ---------------- SECTION SCAFFOLD ---------------- */
+  section{ padding:6.5rem 0; position:relative; }
+  .section-head{ text-align:center; max-width:640px; margin:0 auto 3.2rem; }
+  .section-head h2{ font-size:clamp(1.9rem, 4vw, 2.7rem); }
+  .section-head p{ color:var(--ink-soft); margin-top:.85rem; font-size:1.02rem; }
+
+  /* ---------------- ROOMS & DINING ---------------- */
+  .stay-section{ background:var(--ivory); }
+  .stay-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:2.4rem;
+  }
+  .stay-card{
+    background:#fff;
+    border:1px solid var(--khaki-light);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .stay-card .media{
+    position:relative;
+    height:260px;
+    overflow:hidden;
+  }
+  .stay-card .media img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .6s ease;
+  }
+  .stay-card:hover .media img{ transform:scale(1.06); }
+  .stay-card .media .tab{
+    position:absolute; top:14px; left:14px;
+    background:var(--wood-dark);
+    color:var(--gold-bright);
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:.85rem;
+    letter-spacing:.05em;
+    padding:.35rem .9rem;
+  }
+  .stay-card .body{ padding:1.8rem 1.9rem 2.1rem; }
+  .stay-card h3{ font-size:1.4rem; margin-bottom:.6rem; }
+  .stay-card p{ color:var(--ink-soft); font-size:.96rem; margin-bottom:1.1rem; }
+  .stay-card ul.features{
+    display:flex; flex-wrap:wrap; gap:.5rem .8rem;
+  }
+  .stay-card ul.features li{
+    font-size:.78rem;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--wood-mid);
+    padding:.3rem .7rem;
+    border:1px solid var(--khaki);
+    background:var(--khaki-light);
+  }
+
+  .mini-gallery{
+    margin-top:2.6rem;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1.1rem;
+  }
+  .mini-gallery figure{ overflow:hidden; height:150px; position:relative; }
+  .mini-gallery img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+  .mini-gallery figure:hover img{ transform:scale(1.08); }
+
+  /* ---------------- ATTRACTIONS ---------------- */
+  .attr-section{ background:var(--ivory-2); }
+  .attr-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2rem;
+  }
+  .attr-card{
+    background:#fff;
+    border:1px solid var(--khaki);
+    display:flex;
+    flex-direction:column;
+    box-shadow:var(--shadow);
+  }
+  .attr-card .media{ height:190px; overflow:hidden; }
+  .attr-card .media img{ width:100%; height:100%; object-fit:cover; }
+  .attr-card .body{ padding:1.3rem 1.4rem 1.6rem; flex:1; display:flex; flex-direction:column; }
+  .attr-card h3{ font-size:1.15rem; margin-bottom:.4rem; }
+  .attr-card p{ color:var(--ink-soft); font-size:.92rem; flex:1; }
+  .attr-card .dist{
+    margin-top:.9rem;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    color:var(--gold);
+    font-size:1rem;
+  }
+
+  /* ---------------- CONTACT ---------------- */
+  .contact-section{
+    color:var(--ivory-2);
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:3.5rem;
+    align-items:start;
+  }
+  .contact-info h2{ color:#fff; }
+  .contact-info .section-head{ text-align:left; margin:0 0 2rem; }
+  .contact-info .section-head p{ color:var(--khaki-light); }
+  .info-list{ display:flex; flex-direction:column; gap:1.4rem; margin-bottom:2.2rem; }
+  .info-list li{ display:flex; gap:1rem; align-items:flex-start; }
+  .info-list .ic{
+    width:38px; height:38px;
+    border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    color:var(--gold-bright);
+  }
+  .info-list .txt strong{ display:block; color:#fff; font-family:'Playfair Display',serif; font-size:1.02rem; margin-bottom:.15rem; }
+  .info-list .txt span, .info-list .txt a{ color:var(--khaki-light); font-size:.95rem; }
+  .map-wrap{ border:1px solid rgba(232,190,92,0.35); height:230px; overflow:hidden; }
+  .map-wrap iframe{ width:100%; height:100%; border:0; filter:grayscale(.15) contrast(1.05); }
+
+  .form-card{
+    background:var(--ivory);
+    color:var(--ink);
+    padding:2.4rem;
+    box-shadow:var(--shadow);
+  }
+  .form-card h3{ margin-bottom:.3rem; }
+  .form-card p.note{ color:var(--ink-soft); font-size:.9rem; margin-bottom:1.6rem; }
+  .form-row{ margin-bottom:1.15rem; display:flex; flex-direction:column; gap:.4rem; }
+  .form-row label{ font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--wood-mid); }
+  .form-row input, .form-row textarea, .form-row select{
+    border:1px solid var(--khaki);
+    background:#fff;
+    padding:.75rem .9rem;
+    font-family:'Jost', sans-serif;
+    font-size:.95rem;
+    color:var(--ink);
+  }
+  .form-row input:focus, .form-row textarea:focus, .form-row select:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(199,154,58,0.15);
+  }
+  .form-row textarea{ resize:vertical; min-height:100px; }
+  .form-two{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .form-card .btn{ width:100%; text-align:center; border:1px solid var(--wood-dark); background:var(--wood-dark); color:var(--gold-bright); }
+  .form-card .btn:hover{ background:transparent; color:var(--wood-dark); }
+  .form-status{ margin-top:.9rem; font-size:.88rem; }
+
+  /* ---------------- FOOTER (minimal, no menu) ---------------- */
+  footer{
+    background:var(--wood-dark);
+    color:var(--khaki-light);
+    text-align:center;
+    padding:1.8rem 0;
+    font-size:.82rem;
+    letter-spacing:.04em;
+    border-top:1px solid rgba(199,154,58,0.25);
+  }
+  footer .gold{ color:var(--gold-bright); }
+
+  /* ---------------- RESPONSIVE ---------------- */
+  @media (max-width:900px){
+    .stay-grid{ grid-template-columns:1fr; }
+    .attr-grid{ grid-template-columns:1fr 1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .mini-gallery{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:720px){
+    nav{
+      position:fixed; top:0; right:0; height:100vh; width:min(78vw,320px);
+      background:var(--wood-dark);
+      flex-direction:column;
+      padding:6rem 2rem 2rem;
+      transform:translateX(100%);
+      transition:transform .35s ease;
+      z-index:99;
+    }
+    nav.open{ transform:translateX(0); }
+    nav ul{ flex-direction:column; gap:1.6rem; }
+    .nav-toggle{ display:flex; }
+    .attr-grid{ grid-template-columns:1fr; }
+    .form-two{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header id="site-header">
+  <div class="container bar">
+    <div class="brand">
+      <span class="name">Hotel Darshan</span>
+      <span class="sub">&amp; Guest House</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="siteNav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#dining">Restaurants</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     Replace the background-image URL below with your own photo.
+     GITHUB IMAGE HOW-TO:
+       1. Create a repo (e.g. "hotel-darshan") and an /images folder.
+       2. Upload your photo there (e.g. images/hero.jpg).
+       3. Click the file on github.com > "Download" / "..." > copy the
+          "Raw" URL — it looks like:
+          https://raw.githubusercontent.com/USERNAME/REPO/main/images/hero.jpg
+       4. Paste that raw URL in place of the placeholder below.
+     A placeholder image is used for now so the page looks right immediately.
+============================================================ -->
+<section class="hero" id="home">
+  <div class="bg" id="heroBg" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80');"></div>
+  <div class="veil"></div>
+  <div class="hero-inner">
+    <div class="hero-frame">
+      <span class="eyebrow">Lilora · Waghodiya · Vadodara</span>
+      <h1>Hotel Darshan &amp; Guest House</h1>
+      <p class="tag">A quiet, comfortable stay near ITM University — moments away from Vadodara's finest sights, temples and heritage.</p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="#contact" class="btn">Book Your Stay</a>
+        <a href="#rooms" class="btn ghost">View Rooms</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="stick"></span></div>
+</section>
+
+<!-- ============================================================
+     ROOMS & DINING
+============================================================ -->
+<section class="stay-section" id="rooms">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Comfort &amp; Cuisine</span>
+      <h2>Rooms &amp; Dining</h2>
+      <p>Restful rooms and home-style meals, kept simple, clean and welcoming for every traveller.</p>
+    </div>
+
+    <div class="stay-grid">
+
+      <!-- ROOM CARD -->
+      <div class="stay-card" id="dining-anchor">
+        <div class="media">
+          <span class="tab">Stay</span>
+          <!-- Replace with your GitHub raw image URL, e.g.
+               https://raw.githubusercontent.com/USERNAME/REPO/main/images/room-deluxe.jpg -->
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Deluxe room at Hotel Darshan">
+        </div>
+        <div class="body">
+          <h3>Deluxe Rooms</h3>
+          <p>Spacious, sunlit rooms fitted with comfortable bedding, clean linens and everything you need for a peaceful night's rest.</p>
+          <ul class="features">
+            <li>Free Wi-Fi</li>
+            <li>Air Conditioning</li>
+            <li>Hot Water</li>
+            <li>Room Service</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DINING CARD -->
+      <div class="stay-card" id="dining">
+        <div class="media">
+          <span class="tab">Dine</span>
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Restaurant at Hotel Darshan">
+        </div>
+        <div class="body">
+          <h3>Restaurant</h3>
+          <p>Wholesome Gujarati thalis and regional favourites, prepared fresh daily — a warm plate waiting after a day of sightseeing.</p>
+          <ul class="features">
+            <li>Veg Thali</li>
+            <li>Gujarati Cuisine</li>
+            <li>Fresh Daily</li>
+            <li>In-house Dining</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- small gallery strip -->
+    <div class="mini-gallery">
+      <figure><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=500&q=80" alt="Hotel interior"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1521783988139-89397d761dce?auto=format&fit=crop&w=500&q=80" alt="Guest room"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=500&q=80" alt="Hotel corridor"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=500&q=80" alt="Dining area"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NEARBY ATTRACTIONS
+     Sample entries below — edit names/distances/text to match
+     the exact attractions near Lilora, Waghodiya.
+============================================================ -->
+<section class="attr-section" id="attractions">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Explore Vadodara</span>
+      <h2>Nearby Attractions</h2>
+      <p>Hotel Darshan sits close to some of Gujarat's most-loved landmarks — an easy base for a day of exploring.</p>
+    </div>
+
+    <div class="attr-grid">
+      <div class="attr-card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=700&q=80" alt="ITM University"></div>
+        <div class="body">
+          <h3>ITM Universe, Vadodara</h3>
+          <p>Located right next to the hotel — convenient for visiting students, staff and campus events.</p>
+          <span class="dist">Adjacent</span>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=700&q=80" alt="Laxmi Vilas Palace"></div>
+        <div class="body">
+          <h3>Laxmi Vilas Palace</h3>
+          <p>One of India's grandest royal residences, showcasing Indo-Saracenic architecture and royal history.</p>
+          <span class="dist">Short drive away</span>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1610047750045-3c2b2b2e3b1b?auto=format&fit=crop&w=700&q=80" alt="Sayaji Baug"></div>
+        <div class="body">
+          <h3>Sayaji Baug &amp; Zoo</h3>
+          <p>A sprawling garden with a zoo, museum and planetarium — a relaxing stop for families.</p>
+          <span class="dist">In Vadodara city</span>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1602301413458-8d4b5a2b3f8a?auto=format&fit=crop&w=700&q=80" alt="Sursagar Lake"></div>
+        <div class="body">
+          <h3>Sursagar Lake</h3>
+          <p>A picturesque lake at the heart of the city, known for its giant Shiva statue and evening views.</p>
+          <span class="dist">In Vadodara city</span>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1600100136563-8d0e8e6b6a2a?auto=format&fit=crop&w=700&q=80" alt="EME Temple"></div>
+        <div class="body">
+          <h3>Dashmesh Hall (EME) Temple</h3>
+          <p>A unique fibreglass temple built by army engineers, admired for its striking modern design.</p>
+          <span class="dist">Nearby</span>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=700&q=80" alt="Champaner-Pavagadh"></div>
+        <div class="body">
+          <h3>Champaner-Pavagadh</h3>
+          <p>A UNESCO World Heritage archaeological park with hilltop temples and ancient ruins.</p>
+          <span class="dist">Day-trip distance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT — Web3Forms
+     1) Go to https://web3forms.com and create a free access key
+        with your email.
+     2) Replace YOUR_ACCESS_KEY_HERE below with that key.
+============================================================ -->
+<section class="contact-section grain" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <div class="section-head">
+          <span class="eyebrow">Get in Touch</span>
+          <h2>Contact Us</h2>
+          <p>Reach out for bookings, directions or any questions — we're happy to help.</p>
+        </div>
+
+        <ul class="info-list">
+          <li>
+            <span class="ic">&#9679;</span>
+            <span class="txt">
+              <strong>Address</strong>
+              <span>Hotel Darshan &amp; Guest House, Lilora, Ta: Waghodiya, near ITM University, Vadodara, Paldi, Gujarat 391510</span>
+            </span>
+          </li>
+          <li>
+            <span class="ic">&#9742;</span>
+            <span class="txt">
+              <strong>Phone</strong>
+              <a href="tel:+917016165908">070161 65908</a>
+            </span>
+          </li>
+        </ul>
+
+        <div class="map-wrap">
+          <!-- Google Maps embed centred on Waghodiya / ITM University area.
+               For an exact pin, search the hotel on Google Maps, click Share > Embed a map, and paste that code here. -->
+          <iframe src="https://www.google.com/maps?q=ITM%20Universe%20Waghodiya%20Vadodara&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Send an Enquiry</h3>
+        <p class="note">Fill in the form and we'll get back to you shortly.</p>
+
+        <form id="bookingForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+          <input type="hidden" name="subject" value="New Enquiry — Hotel Darshan Website">
+          <input type="checkbox" name="botcheck" style="display:none">
+
+          <div class="form-row">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+
+          <div class="form-two">
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-row">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 ">
+            </div>
+          </div>
+
+          <div class="form-two">
+            <div class="form-row">
+              <label for="checkin">Check-in</label>
+              <input type="date" id="checkin" name="check_in_date">
+            </div>
+            <div class="form-row">
+              <label for="guests">Guests</label>
+              <select id="guests" name="guests">
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4+ Guests</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your stay..."></textarea>
+          </div>
+
+          <button type="submit" class="btn">Send Enquiry</button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER — minimal, no menu
+============================================================ -->
+<footer>
+  <div class="container">
+    &copy; <span id="year"></span> Hotel Darshan &amp; Guest House · Lilora, Waghodiya, Vadodara &nbsp;·&nbsp; <span class="gold">070161 65908</span>
+  </div>
+</footer>
+
+<script>
+  // header background on scroll
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', () => siteNav.classList.toggle('open'));
+  siteNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => siteNav.classList.remove('open')));
+
+  // footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Web3Forms submit feedback (works once a real access_key is set)
+  const form = document.getElementById('bookingForm');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.textContent = 'Sending...';
+    status.style.color = 'var(--ink-soft)';
+    const formData = new FormData(form);
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+      const result = await res.json();
+      if (result.success) {
+        status.textContent = 'Thank you — your enquiry has been sent!';
+        status.style.color = '#3a6b3a';
+        form.reset();
+      } else {
+        status.textContent = 'Something went wrong. Please call us instead.';
+        status.style.color = '#a13d3d';
+      }
+    } catch (err) {
+      status.textContent = 'Could not send — please check your Web3Forms access key.';
+      status.style.color = '#a13d3d';
+    }
+  });
+</script>
+
+</body>
+</html>
