@@ -173,41 +173,51 @@
   /* ---------------- HERO ---------------- */
   .hero{
     position:relative;
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    color:var(--ivory-2);
+    min-height:92vh;
+    display:block;
     isolation:isolate;
   }
-  .hero .bg{
+  .hero-link{
+    position:absolute; inset:0;
+    display:block;
+    z-index:0;
+  }
+  .hero-link .bg{
     position:absolute; inset:0;
     background-size:cover;
     background-position:center;
-    z-index:-2;
+    transition:filter .35s ease;
   }
-  .hero .bg::after{
-    content:'';
-  }
+  .hero-link:hover .bg{ filter:brightness(1.08); }
   .hero .veil{
     position:absolute; inset:0;
     background:
-      linear-gradient(180deg, rgba(20,14,8,0.55) 0%, rgba(20,14,8,0.35) 40%, rgba(24,17,10,0.82) 100%);
-    z-index:-1;
+      linear-gradient(180deg, rgba(20,14,8,0.35) 0%, rgba(20,14,8,0.18) 45%, rgba(24,17,10,0.6) 100%);
+    z-index:1;
+    pointer-events:none;
+  }
+  .hero .scroll-cue{ z-index:2; }
+
+  /* ---------------- HERO CONTENT (below the image) ---------------- */
+  .hero-content{
+    background:var(--wood-dark);
+    color:var(--ivory-2);
+    text-align:center;
+    padding:4.5rem 0;
+    position:relative;
   }
   .hero-inner{
     max-width:760px;
+    margin:0 auto;
     padding:0 1.5rem;
   }
-  .hero .eyebrow{ color:var(--gold-bright); }
-  .hero h1{
+  .hero-content .eyebrow{ color:var(--gold-bright); }
+  .hero-content h1{
     color:#fff;
-    font-size:clamp(2.4rem, 6vw, 4.2rem);
+    font-size:clamp(2.2rem, 5.2vw, 3.6rem);
     line-height:1.08;
-    text-shadow:0 6px 30px rgba(0,0,0,.35);
   }
-  .hero p.tag{
+  .hero-content p.tag{
     font-family:'Cormorant Garamond', serif;
     font-size:clamp(1.05rem, 2vw, 1.35rem);
     color:var(--khaki-light);
@@ -489,20 +499,25 @@
      A placeholder image is used for now so the page looks right immediately.
 ============================================================ -->
 <section class="hero" id="home">
-  <div class="bg" id="heroBg" style="background-image:url('https://raw.githubusercontent.com/vohraadnan11/Darsan-Hotel/main/Images/ChatGPT%20Image%20Jul%2014%2C%202026%2C%2011_22_02%20PM.png');"></div>
+  <a class="hero-link" href="#contact" aria-label="Go to Contact Us / Booking">
+    <div class="bg" id="heroBg" style="background-image:url('https://raw.githubusercontent.com/vohraadnan11/Darsan-Hotel/main/Images/ChatGPT%20Image%20Jul%2014%2C%202026%2C%2011_22_02%20PM.png');"></div>
+  </a>
   <div class="veil"></div>
+  <div class="scroll-cue"><span>Scroll</span><span class="stick"></span></div>
+</section>
+
+<section class="hero-content">
   <div class="hero-inner">
     <div class="hero-frame">
       <span class="eyebrow">Lilora · Waghodiya · Vadodara</span>
       <h1>Hotel Darshan &amp; Guest House</h1>
       <p class="tag">A quiet, comfortable stay near ITM University — moments away from Vadodara's finest sights, temples and heritage.</p>
       <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-        <a href="#contact" class="btn">Book Your Stay</a>
+        <a href="#dining" class="btn">Dine-In</a>
         <a href="#rooms" class="btn ghost">View Rooms</a>
       </div>
     </div>
   </div>
-  <div class="scroll-cue"><span>Scroll</span><span class="stick"></span></div>
 </section>
 
 <!-- ============================================================
@@ -553,6 +568,9 @@
             <li>Fresh Daily</li>
             <li>In-house Dining</li>
           </ul>
+          <!-- MENU PDF: upload menu.pdf to your GitHub repo root (or a /files folder)
+               and this link will open it in a new tab. -->
+          <a href="menu.pdf" target="_blank" rel="noopener" class="btn ghost" style="margin-top:1.3rem; border-color:var(--wood-mid); color:var(--wood-dark);">View Menu (PDF)</a>
         </div>
       </div>
 
